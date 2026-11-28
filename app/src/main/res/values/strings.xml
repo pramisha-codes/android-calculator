@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Claculator</string>
+    <string name="cancelBtn">AC</string>
+
+</resources>
