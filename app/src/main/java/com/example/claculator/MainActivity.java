@@ -1,5 +1,6 @@
 package com.example.claculator;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -17,7 +18,7 @@ import androidx.core.view.WindowInsetsCompat;
 public class MainActivity extends AppCompatActivity  implements View.OnClickListener {
 
 
-    Button b1, b2, b3, b4, b5, b6, b7, b8, b9, cancelBtn, perbtn, c1btn, divbtn, mul, btnsub, add, eqlbtn, dblzero, zero, dotbtn;
+    Button b1, b2, b3, b4, b5, b6, b7, b8, b9, cancelBtn, perbtn, c1btn, divbtn, mul, btnsub, add, eqlbtn, dblzero, zero, dotbtn,advance;
 
     TextView res;
 
@@ -48,7 +49,7 @@ public class MainActivity extends AppCompatActivity  implements View.OnClickList
         eqlbtn = findViewById(R.id.eqlBtn);
         dblzero = findViewById(R.id.dblZero);
         dotbtn = findViewById(R.id.dotBtn);
-
+        advance=findViewById(R.id.adv);
 
 
         //Adding ckiclListeners
@@ -73,10 +74,16 @@ public class MainActivity extends AppCompatActivity  implements View.OnClickList
         dblzero.setOnClickListener(this);
         dotbtn.setOnClickListener(this);
         res.setOnClickListener(this);
+        advance.setOnClickListener(this);
 
+       try {
+           Intent i = getIntent();
+           String s1 = i.getStringExtra("myValue");
 
-        //......
-
+           res.setText(s1);
+       }catch(Exception e){
+           res.setText("");
+       }
     }
 
     @Override
@@ -109,6 +116,15 @@ public class MainActivity extends AppCompatActivity  implements View.OnClickList
             res.setText(res.getText().toString() + "00");
         if (viewid == R.id.zeroBtn)
             res.setText(res.getText().toString() + "0");
+
+
+        //Advance button
+        if(viewid==R.id.adv){
+            Intent myIntent=new Intent(MainActivity.this, MainActivity2.class);
+myIntent.putExtra(("myValue2"), res.getText());
+            startActivity(myIntent);
+        }
+
 
 
 

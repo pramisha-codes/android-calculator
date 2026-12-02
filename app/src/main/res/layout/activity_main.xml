@@ -394,6 +394,13 @@
 
         </LinearLayout>
 
+        <Button
+            android:id="@+id/adv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Advanced"
+            android:textSize="20dp"/>
+
 
 
 
