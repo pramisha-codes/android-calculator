@@ -2,6 +2,7 @@ package com.example.claculator;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -104,7 +105,7 @@ public class MainActivity2 extends AppCompatActivity implements View.OnClickList
             result2.setText(result2.getText()+"tan");
         }
         if(id==R.id.pi_btn){
-            result2.setText(result2.getText()+"PI");
+            result2.setText(result2.getText()+"πqq                                                          ");
         }
         if(id==R.id.ln_btn){
             result2.setText(result2.getText()+"ln");
@@ -115,7 +116,7 @@ public class MainActivity2 extends AppCompatActivity implements View.OnClickList
         }
 
         if(id==R.id.btn1by){
-            result2.setText(result2.getText()+"1/x");
+            result2.setText(result2.getText()+"⅟x");
         }
 
         if(id==R.id.e_btn){
@@ -123,13 +124,13 @@ public class MainActivity2 extends AppCompatActivity implements View.OnClickList
         }
 
         if(id==R.id.ex_btn){
-            result2.setText(result2.getText()+"e^x");
+            result2.setText(result2.getText()+"eˣ");
         }
         if(id==R.id.e_squar){
-            result2.setText(result2.getText()+"e^2");
+            result2.setText(result2.getText()+"e²");
         }
         if(id == R.id.eY_btn) {
-            result2.setText(result2.getText() + "e^y");
+            result2.setText(result2.getText() + "eʸ");
         }
         if(id==R.id.plus_minus){
             result2.setText(result2.getText()+"+/-");
@@ -154,11 +155,14 @@ public class MainActivity2 extends AppCompatActivity implements View.OnClickList
         }
 
         if(id==R.id.root_btn){
-            result2.setText(result2.getText()+"root");
+            result2.setText(result2.getText()+"√x");
         }
 
         if(id==R.id.mode_x) {
             result2.setText(result2.getText() + "|x|");
         }
     }
+
+
+
 }

@@ -2,6 +2,9 @@ package com.example.claculator;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
@@ -22,10 +25,14 @@ public class MainActivity extends AppCompatActivity  implements View.OnClickList
 
     TextView res;
 
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+
 
         //java variables with XML views
         res = findViewById(R.id.result);
@@ -86,6 +93,19 @@ public class MainActivity extends AppCompatActivity  implements View.OnClickList
        }
     }
 
+
+
+    public boolean onCreateOptionsMenu(Menu menu)
+    {
+        MenuInflater inflater= getMenuInflater();
+        inflater.inflate(R.menu.my_menu,menu);
+
+        return true;
+    }
+
+
+
+
     @Override
     public void onClick(View v) {
 
@@ -124,6 +144,10 @@ public class MainActivity extends AppCompatActivity  implements View.OnClickList
 myIntent.putExtra(("myValue2"), res.getText());
             startActivity(myIntent);
         }
+
+
+
+
 
 
 
@@ -231,5 +255,16 @@ myIntent.putExtra(("myValue2"), res.getText());
             } catch (Exception e) {
                 res.setText("Error");
             }
-        }   }
+        }
+    }
+    public boolean onOptionsItemSelected(MenuItem item){
+        if(item.getItemId()==R.id.adv_btnID){
+            Intent myIntent=new Intent(MainActivity.this, MainActivity2.class);
+            myIntent.putExtra(("myValue2"), res.getText());
+            startActivity(myIntent);
+
+        }
+        return true;
+
+    }
     }
