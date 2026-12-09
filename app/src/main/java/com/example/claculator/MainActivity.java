@@ -94,7 +94,7 @@ public class MainActivity extends AppCompatActivity  implements View.OnClickList
     }
 
 
-
+    @Override
     public boolean onCreateOptionsMenu(Menu menu)
     {
         MenuInflater inflater= getMenuInflater();
@@ -265,6 +265,5 @@ myIntent.putExtra(("myValue2"), res.getText());
 
         }
         return true;
-
     }
     }

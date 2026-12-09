@@ -2,6 +2,8 @@ package com.example.claculator;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
@@ -78,6 +80,14 @@ public class MainActivity2 extends AppCompatActivity implements View.OnClickList
             result2.setText("");
         }
 
+    }
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu)
+    {
+        MenuInflater inflater= getMenuInflater();
+        inflater.inflate(R.menu.my_menu,menu);
+
+        return true;
     }
 
     @Override
@@ -161,6 +171,15 @@ public class MainActivity2 extends AppCompatActivity implements View.OnClickList
         if(id==R.id.mode_x) {
             result2.setText(result2.getText() + "|x|");
         }
+    }
+    public boolean onOptionsItemSelected(MenuItem item){
+        if(item.getItemId()==R.id.basic_btnID){
+            Intent newIntent=new Intent(MainActivity2.this, MainActivity.class);
+            newIntent.putExtra("myValue",result2.getText().toString());
+            startActivity(newIntent);
+
+        }
+        return true;
     }
 
 
